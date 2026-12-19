@@ -5,19 +5,44 @@
   <title>Dotform</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
+    :root {
+      --canvas: #FEFFF9;
+      --panel: #F7F8F2;
+      --ink: #040406;
+      --field: #ffffff;
+      --track: #cccccc;
+      --button: #282634;
+      --button-hover: #1a1825;
+      --button-ink: #ffffff;
+      --faint: rgba(4, 4, 6, 0.5);
+    }
+
+    body.inverted {
+      --canvas: #040406;
+      --panel: #131317;
+      --ink: #FEFFF9;
+      --field: #232329;
+      --track: #4a4a52;
+      --button: #FEFFF9;
+      --button-hover: #dcddd6;
+      --button-ink: #040406;
+      --faint: rgba(254, 255, 249, 0.5);
+    }
+
     html, body {
       margin: 0;
       padding: 0;
       height: 100vh;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       display: flex;
-      background: #FEFFF9;
+      background: var(--canvas);
+      color: var(--ink);
       overflow: hidden;
     }
 
     #controls {
       width: 340px;
-      background: #F7F8F2;
+      background: var(--panel);
       padding: 32px 24px 24px 24px;
       gap: 12px;
       display: flex;
@@ -26,16 +51,9 @@
       overflow-y: auto;
     }
 
-    h1 {
-      font-size: 20px;
-      margin-bottom: 12px;
-    }
+    h1 { font-size: 20px; margin-bottom: 12px; }
 
-    label {
-      font-size: 13px;
-      margin-bottom: 6px;
-      display: block;
-    }
+    label { font-size: 13px; margin-bottom: 6px; display: block; }
 
     input[type=text] {
       width: 100%;
@@ -43,47 +61,12 @@
       font-size: 13px;
       margin-bottom: 12px;
       border: none;
-      background: #fff;
+      background: var(--field);
+      color: var(--ink);
       box-sizing: border-box;
     }
 
-    .tabs {
-      display: flex;
-      overflow: hidden;
-      margin-bottom: 24px;
-      border: 1px solid #282634;
-      height: 44px;
-    }
-
-    .tab {
-      flex: 1;
-      padding: 10px 16px;
-      text-align: center;
-      border: none;
-      font-weight: 500;
-      cursor: pointer;
-      background: #F7F8F2;
-      color: #040406;
-      font-size: 12px;
-      transition: background 0.2s, color 0.2s;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .tab:hover:not(.active) {
-      background: rgba(4, 4, 6, 0.08);
-    }
-
-    .tab.active {
-      background: #282634;
-      color: #ffffff;
-    }
-
-    .slider-container {
-      margin-bottom: 12px;
-    }
+    .slider-container { margin-bottom: 8px; }
 
     .slider-header {
       display: flex;
@@ -92,17 +75,13 @@
       margin-bottom: 4px;
     }
 
-    .slider-value {
-      font-size: 12px;
-      font-weight: 600;
-      color: #040406;
-    }
+    .slider-value { font-size: 12px; font-weight: 600; color: var(--ink); }
 
     input[type=range] {
       width: 100%;
       appearance: none;
       height: 2px;
-      background: #ccc;
+      background: var(--track);
       margin: 6px 0;
       cursor: pointer;
     }
@@ -112,7 +91,7 @@
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      background: #040406;
+      background: var(--ink);
       cursor: pointer;
     }
 
@@ -120,63 +99,78 @@
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      background: #040406;
+      background: var(--ink);
       cursor: pointer;
       border: none;
     }
 
-    .color-picker-wrapper {
-      background: #040406;
-      height: 40px;
-      width: 100%;
-      margin-bottom: 16px;
+
+
+    .toggles { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+
+    label.toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .toggle input { position: absolute; opacity: 0; pointer-events: none; }
+
+    .toggle i {
       position: relative;
-      cursor: pointer;
-      overflow: hidden;
-      display: block;
+      width: 36px;
+      height: 20px;
+      border-radius: 10px;
+      background: var(--track);
+      transition: background 0.2s;
     }
 
-    input[type=color] {
+    .toggle i::after {
+      content: "";
       position: absolute;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      cursor: pointer;
-      border: none;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--panel);
+      transition: transform 0.2s;
     }
+
+    .toggle input:checked + i { background: var(--ink); }
+    .toggle input:checked + i::after { transform: translateX(16px); }
+    .toggle input:focus-visible + i { outline: 2px solid var(--ink); outline-offset: 2px; }
 
     .button-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: auto;
-      padding-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding-top: 16px;
     }
+
+    .button-row button { padding: 10px 4px; }
 
     button {
       font-size: 13px;
-      background: #282634;
-      color: #fff;
+      background: var(--button);
+      color: var(--button-ink);
       padding: 10px 16px;
       border: none;
       cursor: pointer;
       transition: background 0.2s;
     }
 
-    button:hover {
-      background: #1a1825;
-    }
+    button:hover { background: var(--button-hover); }
 
-    .copyright {
-      font-size: 9px;
-      color: rgba(4, 4, 6, 0.5);
-      margin-top: 12px;
-      text-align: left;
-    }
+    .hint { font-size: 11px; color: var(--faint); margin-top: -4px; margin-bottom: 8px; }
+
+    .copyright { font-size: 9px; color: var(--faint); margin-top: 12px; text-align: left; }
 
     #canvas-container {
       flex: 1;
-      background: #FEFFF9;
+      background: var(--canvas);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -184,234 +178,443 @@
     }
   </style>
 </head>
-<body>
+<body class="inverted">
   <div id="controls">
     <h1>Dotform</h1>
 
     <label for="textInput">Type your text</label>
-    <input type="text" id="textInput" value="dotform" />
-
-    <div class="tabs">
-      <button class="tab active" id="tabDots">Dots</button>
-      <button class="tab" id="tabLines">Lines</button>
-    </div>
+    <input type="text" id="textInput" value="dots" />
+    <div class="hint">Click the canvas for a new arrangement</div>
 
     <div class="slider-container">
-      <div class="slider-header">
-        <label for="dotCount" style="margin: 0;">Number of dots/lines</label>
-        <span class="slider-value" id="dotCountValue">150</span>
-      </div>
-      <input type="range" id="dotCount" min="10" max="500" value="150">
+      <label for="dotsSlider">Dots</label>
+      <input type="range" id="dotsSlider" min="0" max="1000" value="650">
+    </div>
+    <div class="slider-container" id="wiggleRow">
+      <label for="wiggleSlider">Wiggle</label>
+      <input type="range" id="wiggleSlider" min="1" max="55" value="6">
     </div>
 
-    <div class="slider-container">
-      <div class="slider-header">
-        <label for="dotSize" style="margin: 0;">Dot/Line size</label>
-        <span class="slider-value" id="dotSizeValue">4</span>
-      </div>
-      <input type="range" id="dotSize" min="1" max="400" value="4">
-    </div>
-
-    <div class="slider-container">
-      <div class="slider-header">
-        <label for="textSize" style="margin: 0;">Text size</label>
-        <span class="slider-value" id="textSizeValue">160</span>
-      </div>
-      <input type="range" id="textSize" min="10" max="300" value="160">
-    </div>
-
-    <div class="slider-container">
-      <div class="slider-header">
-        <label for="lineSpacing" style="margin: 0;">Letter spacing</label>
-        <span class="slider-value" id="lineSpacingValue">0</span>
-      </div>
-      <input type="range" id="lineSpacing" min="0" max="100" value="0">
-    </div>
-
-    <div class="slider-container">
-      <div class="slider-header">
-        <label for="fillOpacity" style="margin: 0;">Fill opacity</label>
-        <span class="slider-value" id="fillOpacityValue">100</span>
-      </div>
-      <input type="range" id="fillOpacity" min="0" max="100" value="100">
-    </div>
-
-    <label for="fillColor">Fill color</label>
-    <div class="color-picker-wrapper" id="fillColorPreview">
-      <input type="color" id="fillColor" value="#040406">
+    <div class="toggles">
+      <label class="toggle"><span>Wiggle</span><input type="checkbox" id="wiggleToggle" checked><i></i></label>
+      <label class="toggle"><span>Morph</span><input type="checkbox" id="morphToggle" checked><i></i></label>
+      <label class="toggle"><span>Invert</span><input type="checkbox" id="invertToggle" checked><i></i></label>
     </div>
 
     <div class="button-row">
-      <button id="resetBtn">Reset</button>
       <button id="exportBtn">Export PNG</button>
+      <button id="videoBtn">Export MP4</button>
     </div>
-    
-    <div class="copyright">©2025 Tim Carpenter</div>
+
+    <div class="copyright">©2026 Tim Carpenter</div>
   </div>
 
   <div id="canvas-container">
     <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
     <script>
-      let currentText = "dotform";
-      let mode = "dot";
-      let darkPixels = [];
+      // ── How it works ─────────────────────────────────────────────
+      // The typed text is an invisible container. Dots of different
+      // sizes are packed inside it, largest first, without overlapping.
+      // "Containment" decides how strictly the letter's edge holds them.
+
+      const LIGHT = "#FEFFF9";
+      const DARK = "#040406";
+      const VIDEO_SECONDS = 8;
+      const WANDER_CAP = 0.73;   // wander stops growing here; the rest of the slider only adds dots
+      const WIGGLE_R = 0.3;      // wiggle travel through noise space (lower = slower, more fluid)
+      const SIDEBAR = 340;
+
+      // Everything except the single Dots slider is fixed
+      const FIXED = { gap: 2, textScale: 100, letterSpacing: 0, morphAmount: 70 };
+
+      const DEFAULT_TEXT = "dots";
+      
+      let currentText = DEFAULT_TEXT;
+      let seed = 1;
+      let mask = null;        // { W, H, dist, pts } — rebuilt when text/size/spacing change
+      let maskDirty = true;
+      let dots = [];          // packed dots at rest
+      let wiggling = true;
+      let morphing = true;
+      let inverted = true;
+      let recording = false;
+      let recStart = 0;
+
+      const $ = id => document.getElementById(id);
+      const val = id => id === "wiggleAmount" ? parseFloat($("wiggleSlider").value) : FIXED[id];
+      const dotsLevel = () => parseFloat($("dotsSlider").value) / 1000;   // 0..1
 
       function setup() {
-        createCanvas(window.innerWidth - 340, window.innerHeight).parent("canvas-container");
-        textFont("Helvetica");
-        textAlign(CENTER, CENTER);
+        createCanvas(evenW(), evenH()).parent("canvas-container");
         pixelDensity(1);
+        noiseDetail(2, 0.35);   // fewer fine octaves = smoother motion, less jitter
         noLoop();
         setupUI();
         drawDotform();
+        updateLoop();
+      }
+
+      // Video encoders want even dimensions
+      function evenW() { return (window.innerWidth - SIDEBAR) & ~1; }
+      function evenH() { return window.innerHeight & ~1; }
+
+      function draw() {
+        if (wiggling || morphing) renderDots();
+      }
+
+      // Re-pack at most once per frame while the slider is dragged
+      let repackPending = false;
+      function scheduleRepack() {
+        if (repackPending) return;
+        repackPending = true;
+        requestAnimationFrame(() => { repackPending = false; drawDotform(); });
+      }
+
+      // Click the canvas for a fresh arrangement
+      function mouseClicked() {
+        if (mouseX >= 0 && mouseX <= width && mouseY >= 0 && mouseY <= height) {
+          seed = Math.floor(Math.random() * 1e6);
+          drawDotform();
+        }
       }
 
       function windowResized() {
-        resizeCanvas(window.innerWidth - 340, window.innerHeight);
+        resizeCanvas(evenW(), evenH());
+        maskDirty = true;
         drawDotform();
       }
 
       function setupUI() {
-        const $ = id => document.getElementById(id);
-
         $("textInput").addEventListener("input", e => {
           currentText = e.target.value;
+          maskDirty = true;
           drawDotform();
         });
 
-        $("tabDots").addEventListener("click", () => {
-          mode = "dot";
-          $("tabDots").classList.add("active");
-          $("tabLines").classList.remove("active");
-          drawDotform();
-        });
+        $("dotsSlider").addEventListener("input", scheduleRepack);
 
-        $("tabLines").addEventListener("click", () => {
-          mode = "line";
-          $("tabDots").classList.remove("active");
-          $("tabLines").classList.add("active");
-          drawDotform();
-        });
+        $("wiggleToggle").addEventListener("change", e => setWiggle(e.target.checked));
+        $("morphToggle").addEventListener("change", e => setMorph(e.target.checked));
 
-        // Setup sliders with value display
-        const sliders = [
-          { id: "dotCount", valueId: "dotCountValue" },
-          { id: "dotSize", valueId: "dotSizeValue" },
-          { id: "textSize", valueId: "textSizeValue" },
-          { id: "lineSpacing", valueId: "lineSpacingValue" },
-          { id: "fillOpacity", valueId: "fillOpacityValue" }
-        ];
-
-        sliders.forEach(({ id, valueId }) => {
-          const slider = $(id);
-          const valueDisplay = $(valueId);
-          slider.addEventListener("input", () => {
-            valueDisplay.textContent = slider.value;
-            drawDotform();
-          });
-        });
-
-        // Color pickers with preview
-        $("fillColor").addEventListener("input", e => {
-          $("fillColorPreview").style.background = e.target.value;
-          drawDotform();
-        });
-
-        $("resetBtn").addEventListener("click", () => {
-          currentText = "";
-          $("textInput").value = "";
-          drawDotform();
-        });
+        $("invertToggle").addEventListener("change", e => setInvert(e.target.checked));
 
         $("exportBtn").addEventListener("click", () => {
           saveCanvas("dotform_output", "png");
         });
+
+        $("videoBtn").addEventListener("click", exportVideo);
       }
 
-      function drawDotform() {
-        background("#FEFFF9");
+      // ── Step 1: the invisible container ──────────────────────────
+      // Draw the text, then turn it into a distance map: for every pixel
+      // inside a letter, how far is it from the nearest edge?
+      function buildMask() {
+        const W = width, H = height;
+        const scale = val("textScale") / 100;
+        const spacingRatio = val("letterSpacing") / 100 * 0.5;
+        const chars = currentText.split("");
 
-        let dotCount = parseInt(document.getElementById("dotCount").value);
-        let dotSize = parseInt(document.getElementById("dotSize").value);
-        let fontSize = parseInt(document.getElementById("textSize").value);
-        let letterSpacing = parseInt(document.getElementById("lineSpacing").value);
-        let opacity = parseInt(document.getElementById("fillOpacity").value) / 100;
-        let fillCol = document.getElementById("fillColor").value;
-
-        // Create offscreen graphics to render text
-        let pg = createGraphics(width, height);
+        const pg = createGraphics(W, H);
         pg.pixelDensity(1);
         pg.background(255);
         pg.textFont("Helvetica");
-        pg.textSize(fontSize);
-        pg.textAlign(CENTER, CENTER);
+        pg.textStyle(BOLD);
+        pg.textAlign(LEFT, CENTER);
+        pg.noStroke();
         pg.fill(0);
-        pg.translate(pg.width / 2, pg.height / 2);
-        
-        // Apply letter spacing by rendering each character separately
-        if (letterSpacing > 0) {
-          let chars = currentText.split('');
-          let totalWidth = 0;
-          let charWidths = [];
-          
-          // Calculate total width with spacing
-          for (let char of chars) {
-            let w = pg.textWidth(char);
-            charWidths.push(w);
-            totalWidth += w + letterSpacing;
-          }
-          totalWidth -= letterSpacing; // Remove last spacing
-          
-          // Draw characters with spacing
-          let xPos = -totalWidth / 2;
-          for (let i = 0; i < chars.length; i++) {
-            pg.text(chars[i], xPos + charWidths[i] / 2, 0);
-            xPos += charWidths[i] + letterSpacing;
-          }
-        } else {
-          pg.text(currentText, 0, 0);
+
+        // Fit the text to the canvas, then apply the size slider as a percentage
+        pg.textSize(100);
+        const widths100 = chars.map(ch => pg.textWidth(ch));
+        const unitWidth = (widths100.reduce((a, b) => a + b, 0) +
+                           Math.max(chars.length - 1, 0) * spacingRatio * 100) / 100;
+        let fs = 0;
+        if (chars.length && unitWidth > 0) {
+          fs = Math.min(0.86 * W / unitWidth, 0.9 * H) * scale;
         }
-        
+
+        if (fs > 0) {
+          pg.textSize(fs);
+          const ws = chars.map(ch => pg.textWidth(ch));
+          const total = ws.reduce((a, b) => a + b, 0) + (chars.length - 1) * spacingRatio * fs;
+          let x = (W - total) / 2;
+          chars.forEach((ch, i) => {
+            pg.text(ch, x, H / 2);
+            x += ws[i] + spacingRatio * fs;
+          });
+        }
+
         pg.loadPixels();
+        const n = W * H;
+        const dist = new Float32Array(n);
+        let count = 0;
+        for (let i = 0; i < n; i++) {
+          if (pg.pixels[4 * i] < 128) { dist[i] = 1e9; count++; } else dist[i] = 0;
+        }
+        pg.remove();
 
-        // Collect dark pixels
-        darkPixels = [];
-        for (let y = 0; y < pg.height; y++) {
-          for (let x = 0; x < pg.width; x++) {
-            let i = 4 * (y * pg.width + x);
-            if (pg.pixels[i] < 128) darkPixels.push({ x, y });
+        // Two-pass chamfer distance transform
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) {
+            const i = y * W + x;
+            let v = dist[i];
+            if (v === 0) continue;
+            if (x > 0) v = Math.min(v, dist[i - 1] + 1);
+            if (y > 0) {
+              v = Math.min(v, dist[i - W] + 1);
+              if (x > 0)     v = Math.min(v, dist[i - W - 1] + 1.414);
+              if (x < W - 1) v = Math.min(v, dist[i - W + 1] + 1.414);
+            }
+            dist[i] = v;
+          }
+        }
+        for (let y = H - 1; y >= 0; y--) {
+          for (let x = W - 1; x >= 0; x--) {
+            const i = y * W + x;
+            let v = dist[i];
+            if (v === 0) continue;
+            if (x < W - 1) v = Math.min(v, dist[i + 1] + 1);
+            if (y < H - 1) {
+              v = Math.min(v, dist[i + W] + 1);
+              if (x < W - 1) v = Math.min(v, dist[i + W + 1] + 1.414);
+              if (x > 0)     v = Math.min(v, dist[i + W - 1] + 1.414);
+            }
+            dist[i] = v;
           }
         }
 
-        let alpha = opacity * 255;
-        let [r, g, b] = hexToRGB(fillCol);
+        const pts = new Int32Array(count);
+        let k = 0;
+        for (let i = 0; i < n; i++) if (dist[i] > 0) pts[k++] = i;
 
-        // Draw dots or lines
-        for (let i = 0; i < dotCount; i++) {
-          let pt = random(darkPixels);
-          if (!pt) continue;
-
-          if (mode === "dot") {
-            fill(r, g, b, alpha);
-            noStroke();
-            ellipse(pt.x, pt.y, dotSize, dotSize);
-          } else {
-            // Lines mode
-            push();
-            stroke(r, g, b, alpha);
-            strokeWeight(dotSize);
-            translate(pt.x, pt.y);
-            let angle = random(TWO_PI);
-            rotate(angle);
-            let lineLength = dotSize * 3;
-            line(-lineLength / 2, 0, lineLength / 2, 0);
-            pop();
-          }
-        }
+        mask = { W, H, dist, pts };
+        maskDirty = false;
       }
 
-      function hexToRGB(hex) {
-        return [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+      // ── Step 2: pack the dots ────────────────────────────────────
+      // One slider (0..1) drives everything. Low: a few small dots.
+      // High: many dots, from tiny to large, and the letter's edge
+      // holds them less strictly. Randomness is built in: each dot
+      // draws its own size, and its own freedom to cross the edge.
+      function packDots() {
+        const { W, dist, pts } = mask;
+        if (!pts.length) return [];
+
+        const t = dotsLevel();
+        const lerpv = (a, b, k) => a + (b - a) * k;
+
+        const count = Math.round(lerpv(10, 450, Math.pow(t, 1.5)));
+        const maxR = lerpv(16, 64, t) / 2;
+        const minR = lerpv(10, 4, t) / 2;
+        const skew = lerpv(1, 0.45, t);          // <1 = many small dots, a few big ones
+        const tw = Math.min(t, WANDER_CAP);        // wander is capped, count and size are not
+        const looseMax = 0.6 * tw;                 // how far a dot may cross the letter's edge
+
+        // Far right: some dots leave the letter altogether and drift in the space around it
+        const k = Math.min(1, Math.max(0, (tw - 0.7) / 0.3));
+        const stray = k * k * (3 - 2 * k);        // smoothstep 0..1 over the last 30% of the slider
+        const strayFrac = 0.45 * stray;
+        const strayDist = lerpv(40, 260, stray);  // how far they may wander, in px
+        const gap = val("gap");
+
+        // Random target sizes, each with its own edge freedom; biggest placed first
+        const targets = [];
+        for (let i = 0; i < count; i++) {
+          const u = Math.pow(random(), skew);
+          targets.push({
+            r: maxR - u * (maxR - minR),
+            edge: 1 / (1 - Math.pow(random(), 2) * looseMax),
+            stray: random() < strayFrac
+          });
+        }
+        targets.sort((a, b) => b.r - a.r);
+
+        const placed = [];
+        const ATTEMPTS = 150;
+
+        for (const tg of targets) {
+          let best = null;
+          for (let a = 0; a < ATTEMPTS; a++) {
+            const idx = pts[Math.floor(random(pts.length))];
+            let x = idx % W + 0.5;
+            let y = Math.floor(idx / W) + 0.5;
+            let r;
+            if (tg.stray) {
+              // start from a point on the letter, then wander off in a random direction
+              const ang = random(TWO_PI);
+              const dd = Math.pow(random(), 0.7) * strayDist;
+              x = constrain(x + Math.cos(ang) * dd, tg.r + 2, W - tg.r - 2);
+              y = constrain(y + Math.sin(ang) * dd, tg.r + 2, mask.H - tg.r - 2);
+              r = tg.r;
+            } else {
+              r = Math.min(tg.r, dist[idx] * tg.edge);
+            }
+            if (r < minR) continue;
+
+            for (let j = 0; j < placed.length; j++) {
+              const p = placed[j];
+              const d = Math.hypot(x - p.x, y - p.y) - p.r - gap;
+              if (d < r) { r = d; if (r < minR) break; }
+            }
+            if (r < minR) continue;
+
+            if (!best || r > best.r) best = { x, y, r, stray: tg.stray };
+            if (r >= tg.r * 0.999) break;   // fits at full size, take it
+          }
+          if (best) placed.push(best);
+        }
+        return placed;
+      }
+
+      // ── Step 3: draw only the dots ───────────────────────────────
+      function drawDotform() {
+        if (maskDirty || !mask) buildMask();
+        randomSeed(seed);
+        dots = packDots();
+        renderDots();
+      }
+
+      function setInvert(on) {
+        inverted = on;
+        $("invertToggle").checked = on;
+        document.body.classList.toggle("inverted", on);
+        renderDots();
+      }
+
+      function updateLoop() {
+        if (wiggling || morphing) loop(); else { noLoop(); renderDots(); }
+      }
+
+      function setWiggle(on) {
+        wiggling = on;
+        $("wiggleToggle").checked = on;
+        $("wiggleRow").style.display = on ? "" : "none";   // slider does nothing while Wiggle is off
+        updateLoop();
+      }
+
+      function setMorph(on) {
+        morphing = on;
+        $("morphToggle").checked = on;
+        updateLoop();
+      }
+
+      // Motion loops seamlessly: every dot follows a closed loop through
+      // noise space, and one lap takes exactly "Video length" seconds.
+      // So the exported video repeats with no jump at the join.
+      function loopPhase() {
+        const T = VIDEO_SECONDS;
+        const now = recording ? (millis() - recStart) / 1000 : millis() / 1000;
+        return ((now % T) / T) * TWO_PI;
+      }
+
+      // R is how far the path travels through noise space: smaller = slower, calmer.
+      // Position (wiggle) uses a gentler path than size (morph).
+      function loopNoise(i, channel, phase, R = 0.7) {
+        return noise(i * 13.1 + channel * 71.7 + Math.cos(phase) * R,
+                     i * 7.7  + channel * 33.3 + Math.sin(phase) * R);
+      }
+
+      // Morph: every dot swells and shrinks on its own path. A dot never
+      // grows past the size it was packed at, so morphing alone can't
+      // cause overlaps. "Morph amount" sets how small it gets.
+      function morphRadius(d, i, phase) {
+        const smallest = 1 - val("morphAmount") / 100 * 0.9;       // fraction of packed size
+        const n = loopNoise(i, 3, phase);                          // 0..1, clusters near 0.5
+        const k = constrain((n - 0.5) * 2.4 + 0.5, 0, 1);          // stretch to use the full range
+        return d.r * (smallest + (1 - smallest) * k);
+      }
+
+      // Wiggle: each dot drifts. A few relaxation passes push overlapping
+      // dots apart, so they bump and slide past each other.
+      function currentDots() {
+        const phase = loopPhase();
+        noiseSeed(seed);
+        const amp = val("wiggleAmount");
+        const pos = dots.map((d, i) => ({
+          // strays roam three times as far as dots inside the letter
+          x: wiggling ? d.x + (loopNoise(i, 1, phase, WIGGLE_R) - 0.5) * 2 * amp * (d.stray ? 3 : 1) : d.x,
+          y: wiggling ? d.y + (loopNoise(i, 2, phase, WIGGLE_R) - 0.5) * 2 * amp * (d.stray ? 3 : 1) : d.y,
+          r: morphing ? morphRadius(d, i, phase) : d.r
+        }));
+        if (!wiggling) return pos;
+
+        const gap = val("gap") * 0.5;
+        for (let pass = 0; pass < 3; pass++) {
+          for (let i = 0; i < pos.length; i++) {
+            for (let j = i + 1; j < pos.length; j++) {
+              const a = pos[i], b = pos[j];
+              const dx = b.x - a.x, dy = b.y - a.y;
+              const min = a.r + b.r + gap;
+              if (Math.abs(dx) > min || Math.abs(dy) > min) continue;
+              const d = Math.hypot(dx, dy) || 0.001;
+              if (d < min) {
+                const push = (min - d) / 2 / d;
+                a.x -= dx * push; a.y -= dy * push;
+                b.x += dx * push; b.y += dy * push;
+              }
+            }
+          }
+        }
+        return pos;
+      }
+
+      // ── Video export ─────────────────────────────────────────────
+      // Records the canvas live for exactly one loop of the motion.
+      // Uses MP4 where the browser can write it, WebM otherwise.
+      function exportVideo() {
+        const btn = $("videoBtn");
+        if (recording) return;
+        if (!wiggling && !morphing) {
+          btn.textContent = "Turn on Wiggle or Morph";
+          setTimeout(() => btn.textContent = "Export MP4", 2000);
+          return;
+        }
+        if (typeof MediaRecorder === "undefined") {
+          btn.textContent = "Video not supported here";
+          setTimeout(() => btn.textContent = "Export MP4", 2500);
+          return;
+        }
+
+        const types = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
+        const mime = types.find(t => MediaRecorder.isTypeSupported(t));
+        const ext = mime.startsWith("video/mp4") ? "mp4" : "webm";
+        const seconds = VIDEO_SECONDS;
+
+        const stream = drawingContext.canvas.captureStream(30);
+        const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 10000000 });
+        const chunks = [];
+        rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+        rec.onstop = () => {
+          recording = false;
+          const url = URL.createObjectURL(new Blob(chunks, { type: mime }));
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "dotform_output." + ext;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+          btn.disabled = false;
+          btn.textContent = "Export MP4";
+        };
+
+        recording = true;
+        recStart = millis();
+        btn.disabled = true;
+        rec.start();
+
+        const tick = setInterval(() => {
+          if (!recording) { clearInterval(tick); return; }
+          const left = Math.max(0, Math.ceil(seconds - (millis() - recStart) / 1000));
+          btn.textContent = "Recording… " + left + "s";
+        }, 250);
+        setTimeout(() => rec.stop(), seconds * 1000);
+      }
+
+      function renderDots() {
+        background(inverted ? DARK : LIGHT);
+        noStroke();
+        fill(inverted ? LIGHT : DARK);
+        const list = (wiggling || morphing) ? currentDots() : dots;
+        for (const d of list) ellipse(d.x, d.y, d.r * 2, d.r * 2);
       }
     </script>
   </div>
