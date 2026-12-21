@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
     :root {
-      --canvas: #FEFFF9;
-      --panel: #F7F8F2;
+      --canvas: #F1F1F1;
+      --panel: #EBEBEB;
       --ink: #040406;
       --field: #ffffff;
       --track: #cccccc;
@@ -221,6 +221,7 @@
       // "Containment" decides how strictly the letter's edge holds them.
 
       const LIGHT = "#FEFFF9";
+      const PAPER = "#F1F1F1"; // light-mode background
       const DARK = "#040406";
       const VIDEO_SECONDS = 8;
       const WANDER_CAP = 0.73;   // wander stops growing here; the rest of the slider only adds dots
@@ -613,7 +614,7 @@
       }
 
       function renderDots() {
-        background(inverted ? DARK : LIGHT);
+        background(inverted ? DARK : PAPER);
         noStroke();
         fill(inverted ? LIGHT : DARK);
         const list = (wiggling || morphing) ? currentDots() : dots;
